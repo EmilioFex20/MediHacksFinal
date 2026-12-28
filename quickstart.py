@@ -10,11 +10,12 @@ cam_port = 0
 cam = cv.VideoCapture(cam_port)
 
 result, image = cam.read()
-file_path = "Pictures\image.png"
+file_path = os.path.join("Pictures", "image.png")
+os.makedirs("Pictures", exist_ok=True)
 
 if result:
     cv.imshow("image", image)
-    cv.imwrite("Pictures\image.png", image)
+    cv.imwrite(file_path, image)
     cv.waitKey(0)
     cv.destroyWindow("image")
     vision_source = sdk.VisionSource(file_path)
